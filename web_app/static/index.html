@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="idle">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alzheimer's Diagnostic Engine</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- tsParticles -->
+    <script src="https://cdn.jsdelivr.net/npm/tsparticles-preset-stars@2/tsparticles.preset.stars.bundle.min.js"></script>
+
+    <!-- App Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Background Layers -->
+    <div class="bg-gradient"></div>
+    <div class="bg-grid"></div>
+    <div id="tsparticles"></div>
+
+    <main class="container">
+        <!-- Hero HUD Header -->
+        <header class="hud-hero">
+            <div class="brain-container">
+                <!-- Using the previously saved logo.png -->
+                <img src="logo.png" alt="Neural Engine" class="neon-brain" id="brain-logo">
+            </div>
+            <h1 class="hud-title">ALZHEIMER'S <span class="text-glow">DIAGNOSTIC ENGINE</span></h1>
+            <p class="hud-subtitle">Upload an MRI scan to determine the preliminary diagnostic stage</p>
+        </header>
+
+        <!-- Dynamic Stages Wrapper -->
+        <div id="interface-wrapper" class="glass-panel main-panel">
+            
+            <!-- STAGE 1: Upload -->
+            <section id="upload-stage" class="stage-active">
+                <div class="drop-zone" id="drop-zone">
+                    <div class="drop-content">
+                        <i data-lucide="upload-cloud" class="upload-icon"></i>
+                        <span class="drop-title">Initialize Neural Scan</span>
+                        <span class="drop-sub">Drag & Drop MRI (JPG, PNG) or Click to Browse</span>
+                    </div>
+                    <input type="file" id="file-input" accept=".jpg,.jpeg,.png" hidden>
+                </div>
+
+                <div id="preview-container" class="preview-container hidden">
+                    <img id="image-preview" src="" alt="Selected Scan">
+                    <div class="action-buttons">
+                        <button class="btn-neo secondary" id="btn-change">
+                            <i data-lucide="image"></i> CHANGE IMAGE
+                        </button>
+                        <button class="btn-neo primary" id="btn-analyze">
+                            <i data-lucide="cpu"></i> ANALYZE SCAN
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STAGE 2: Scanning Overlay -->
+            <section id="scanning-stage" class="stage-hidden">
+                <div class="scanner-container">
+                    <div class="image-wrapper">
+                        <img id="scan-preview" src="" alt="Scan">
+                        <div class="scan-line"></div>
+                        <div class="scan-grid"></div>
+                    </div>
+                    <div class="scan-telemetry">
+                        <h3 class="scanning-text">Analyzing neural degeneration patterns...</h3>
+                        <div class="progress-track">
+                            <div class="progress-fill" id="scan-progress"></div>
+                        </div>
+                        <ul class="telemetry-logs" id="telemetry-logs">
+                            <li>Initializing convolutional filters...</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STAGE 3: Dashboard Results -->
+            <section id="result-stage" class="stage-hidden">
+                <div class="result-dashboard">
+                    <!-- Left: Medical Image Data -->
+                    <div class="dashboard-col col-graphics">
+                        <div class="hud-image-box">
+                            <div class="hud-corner top-left"></div>
+                            <div class="hud-corner top-right"></div>
+                            <div class="hud-corner bottom-left"></div>
+                            <div class="hud-corner bottom-right"></div>
+                            <img id="result-image" src="" alt="Analyzed Scan">
+                            <div class="heatmap-overlay" id="heatmap-overlay"></div>
+                            <div class="hud-label">ANALYSIS_COMPLETE</div>
+                        </div>
+                        <div class="metadata-box">
+                            <div class="meta-row"><span>SCAN ID:</span> <span class="mono-data" id="meta-id">MR-8942-X</span></div>
+                            <div class="meta-row"><span>TIMESTAMP:</span> <span class="mono-data" id="meta-time">--</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Analysis Output -->
+                    <div class="dashboard-col col-data">
+                        <h2 class="data-label">PRIMARY DIAGNOSIS</h2>
+                        <div class="diagnosis-block">
+                            <h1 id="prediction-text" class="status-glow-text">--</h1>
+                        </div>
+
+                        <div class="next-steps-panel">
+                            <h3 class="panel-header"><i data-lucide="clipboard-list"></i> Recommended Directives</h3>
+                            <ul class="directives-list">
+                                <li>Consult with a specialized neurologist immediately</li>
+                                <li>Schedule comprehensive cognitive examinations</li>
+                                <li>Formulate personalized medical care plan</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="action-row">
+                            <button class="btn-neo" id="btn-reset">
+                                <i data-lucide="rotate-ccw"></i> TERMINATE & RESTART
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>

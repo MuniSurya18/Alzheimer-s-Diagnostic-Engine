@@ -1,0 +1,13 @@
+@echo off
+echo Starting Modern Alzheimer's Diagnostic Project...
+
+echo Activating Python Virtual Environment...
+call ".venv\Scripts\activate.bat"
+
+echo Ensuring Modern API Requirements are met...
+pip install -r requirements_api.txt
+
+echo.
+echo Launching the API Backend and Web Server...
+python api.py
+pause
